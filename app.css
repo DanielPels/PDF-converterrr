@@ -1,0 +1,62 @@
+/* assets/app.css */
+
+:root { --app-progress: 0%; }
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.w-32  { width: 32px; }
+.w-88  { width: 88px; }
+.w-160 { width: 160px; }
+
+.progress-bar.app-progress { width: var(--app-progress); }
+.progress-bar.progressbar-0 { width: 0%; }
+
+/* Batch row progress bars */
+.batch-row { --row-progress: 0%; }
+.batch-row .progress-bar { width: var(--row-progress); }
+
+/* Scrollable log */
+.log {
+  max-height: 240px;
+  overflow: auto;
+  border: 1px solid rgba(222,226,230,1);
+  border-radius: .75rem;
+  padding: .75rem;
+  background: rgba(248,249,250,1);
+  white-space: pre-wrap;
+}
+
+/* Minimal “modal” (Continue downloads) */
+.modalish-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1rem;
+}
+.modalish-backdrop.is-open { display: flex; }
+.modalish {
+  width: 100%;
+  max-width: 560px;
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 12px 48px rgba(0,0,0,.25);
+  border: 1px solid rgba(222,226,230,1);
+  overflow: hidden;
+}
+.modalish-header {
+  padding: 1rem 1rem .5rem 1rem;
+  border-bottom: 1px solid rgba(222,226,230,1);
+}
+.modalish-body { padding: 1rem; }
+.modalish-footer {
+  padding: .75rem 1rem 1rem 1rem;
+  display: flex;
+  gap: .5rem;
+  justify-content: flex-end;
+}
