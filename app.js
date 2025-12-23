@@ -3,7 +3,7 @@
   "use strict";
 
   // ===== Config =====
-  const WORKER_SRC = "./assets/pdf.worker.min.js";
+  const WORKER_SRC = "./pdf.worker.min.js";
   const PAUSE_EVERY_PAGES = 25;
   const UI_YIELD_MS = 15;
 
