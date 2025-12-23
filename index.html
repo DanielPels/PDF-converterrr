@@ -1,0 +1,105 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PDF → Images</title>
+
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self';
+    style-src 'self';
+    img-src 'self' blob: data:;
+    worker-src 'self' blob:;
+    connect-src 'none';
+    font-src 'self';
+    base-uri 'none';
+    form-action 'none';
+    frame-ancestors 'none';
+    object-src 'none';
+    upgrade-insecure-requests;
+  ">
+
+  <link rel="stylesheet" href="./assets/bootstrap.min.css">
+  <link rel="stylesheet" href="./assets/app.css">
+</head>
+
+<body class="bg-body">
+  <div class="container py-4">
+    <div class="d-flex align-items-start justify-content-between gap-3 flex-wrap">
+      <div>
+        <h1 class="h3 mb-2">PDF → Images</h1>
+        <div class="text-secondary">
+          <strong>How to use:</strong> Click <strong>Choose PDFs</strong>, select one or more PDFs, adjust scale, then click <strong>Start</strong>.
+          Each page downloads as a PNG.
+        </div>
+      </div>
+      <div class="text-end">
+        <span class="badge text-bg-success">Client-side</span>
+      </div>
+    </div>
+
+    <div class="mt-4 d-flex gap-2 flex-wrap align-items-center">
+      <button id="chooseBtn" class="btn btn-outline-primary">Choose PDFs</button>
+      <span id="fileHint" class="text-secondary small">No files selected.</span>
+      <input id="fileInput" type="file" accept="application/pdf,.pdf" multiple class="d-none" />
+    </div>
+
+    <div class="row g-3 mt-3 align-items-end">
+      <div class="col-12 col-lg-8">
+        <label class="form-label">Scale (quality)</label>
+        <input id="scale" type="range" class="form-range" min="0.75" max="3.0" step="0.25" value="2.0" />
+        <div class="small text-secondary">Current scale: <span id="scaleVal" class="mono">2.0</span></div>
+      </div>
+
+      <div class="col-12 col-lg-4 d-flex gap-2">
+        <button id="startBtn" class="btn btn-primary w-100" disabled>Start</button>
+      </div>
+    </div>
+
+    <div class="mt-3">
+      <div class="progress" role="progressbar" aria-label="Conversion progress" aria-valuemin="0" aria-valuemax="100">
+        <div id="progressBar" class="progress-bar progressbar-0"></div>
+      </div>
+      <div class="d-flex justify-content-between mt-2 text-secondary small">
+        <div id="statusText">Choose PDFs to begin.</div>
+        <div class="mono" id="counterText"></div>
+      </div>
+    </div>
+
+    <div class="mt-3" id="alerts"></div>
+
+    <div class="mt-3">
+      <div class="fw-semibold mb-2">Batch</div>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead>
+            <tr>
+              <th class="w-32">#</th>
+              <th>File</th>
+              <th class="w-160">Status</th>
+              <th class="w-160">Progress</th>
+              <th class="w-88"></th>
+            </tr>
+          </thead>
+          <tbody id="queueBody">
+            <tr><td colspan="5" class="text-secondary">No files in batch.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="small text-secondary mt-2">
+        Tip: Your browser may pause/block many downloads. If prompted, allow downloads and click Continue when asked.
+      </div>
+    </div>
+
+    <div class="mt-3">
+      <div class="fw-semibold mb-2">Log</div>
+      <div id="log" class="log mono" aria-label="Log output"></div>
+    </div>
+  </div>
+
+  <script src="./assets/pdf.min.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>
